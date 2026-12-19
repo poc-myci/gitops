@@ -7,8 +7,8 @@ metadata:
   labels:
     app: sample-app
   annotations:
-    delivery/commit: dd06ecfc041ccc12381fbbe6b8c294b64c325e5f
-    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50511723973
+    delivery/commit: 8e969b5d66a7da615b0bd38eff6bae6de841ea6e
+    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50526620907
 spec:
   progressDeadlineSeconds: 300
   selector:
@@ -22,7 +22,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: app
-          image: ghcr.io/poc-myci/sample-app@sha256:a2e44cc0e447dee67f99c86d843af1000ad6e4975712dc5d6ca35886f19bedb8
+          image: ghcr.io/poc-myci/sample-app@sha256:6b516bc0193703e234c00a07ee953fbd90fdf82d7833d87861058f066d1be962
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -68,7 +68,7 @@ spec:
       activeDeadlineSeconds: 120
       containers:
         - name: app
-          image: ghcr.io/poc-myci/sample-app@sha256:a2e44cc0e447dee67f99c86d843af1000ad6e4975712dc5d6ca35886f19bedb8
+          image: ghcr.io/poc-myci/sample-app@sha256:6b516bc0193703e234c00a07ee953fbd90fdf82d7833d87861058f066d1be962
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
