@@ -22,8 +22,9 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: app
-          image: ghcr.io/poc-myci/sample-app@sha256:6b516bc0193703e234c00a07ee953fbd90fdf82d7833d87861058f066d1be962
+          image: ghcr.io/poc-myci/sample-app@sha256:609591566e0d285e8593802a530d5e621dbc96b85fe5b07f9f9b41650963069a
           securityContext:
+            runAsNonRoot: true
             allowPrivilegeEscalation: false
             capabilities:
               drop:
@@ -68,8 +69,9 @@ spec:
       activeDeadlineSeconds: 120
       containers:
         - name: app
-          image: ghcr.io/poc-myci/sample-app@sha256:6b516bc0193703e234c00a07ee953fbd90fdf82d7833d87861058f066d1be962
+          image: ghcr.io/poc-myci/sample-app@sha256:609591566e0d285e8593802a530d5e621dbc96b85fe5b07f9f9b41650963069a
           securityContext:
+            runAsNonRoot: true
             allowPrivilegeEscalation: false
             capabilities:
               drop:
