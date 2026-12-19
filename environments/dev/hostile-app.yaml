@@ -1,0 +1,27 @@
+# Written by the delivery platform. To roll back, revert a commit.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hostile-app
+  namespace: hostile-app-dev
+  labels: &a1
+    app: hostile-app
+  annotations:
+    delivery/commit: c6724e4640a18125e48fc0b16d7f8f653fce6ea5
+    delivery/run: https://github.com/poc-myci/hostile-app/actions/runs/50487079430
+spec:
+  selector:
+    matchLabels: *a1
+  template:
+    metadata:
+      labels: *a1
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: app
+          image: ghcr.io/poc-myci/hostile-app@sha256:b747e22e8ed6b4eb5f1f5b06d32c00b51b957a23306c1b7c97e39866f0613706
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
