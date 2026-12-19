@@ -7,8 +7,8 @@ metadata:
   labels: &a1
     app: sample-app
   annotations:
-    delivery/commit: 29e3ee206781d88cd2fe580f1044970c81c4416e
-    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50491623766
+    delivery/commit: ef53b488b966ead425afe6edfb5238e1faf91514
+    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50493465521
 spec:
   selector:
     matchLabels: *a1
@@ -19,7 +19,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: app
-          image: ghcr.io/poc-myci/sample-app@sha256:9933963fb227cd308c7640dd0b5645a318889fda8d56a4f13bef8a82e68c7eca
+          image: ghcr.io/poc-myci/sample-app@sha256:c9c9b32de587c0b18e2487b4d3eebf2f726654c6ccd3a279947ca01139fdd946
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
