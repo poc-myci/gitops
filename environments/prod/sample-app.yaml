@@ -33,8 +33,8 @@ metadata:
   labels:
     app: sample-app
   annotations:
-    delivery/commit: 8e969b5d66a7da615b0bd38eff6bae6de841ea6e
-    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50526620907
+    delivery/commit: a5b995ffe9382f6d9a4054173159eafeb92922e9
+    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50552262064
     argocd.argoproj.io/sync-wave: "1"
 spec:
   progressDeadlineSeconds: 300
@@ -51,7 +51,7 @@ spec:
             clusterScope: true
         args:
           - name: image
-            value: ghcr.io/poc-myci/sample-app@sha256:5b16adc7414272612ab300f1202e89fcca9b3e5846ffed2596fae7e1750bb026
+            value: ghcr.io/poc-myci/sample-app@sha256:8206ffc4d856a082d8047970ce3d34f4211ebd740d311c6b0dad138bb99fb0bc
           - name: script
             value: wget -qO- "$APP_URL/?name=Test" | grep "Hello, Test"
           - name: url
@@ -63,12 +63,12 @@ spec:
       labels:
         app: sample-app
       annotations:
-        delivery/commit: 8e969b5d66a7da615b0bd38eff6bae6de841ea6e
+        delivery/commit: a5b995ffe9382f6d9a4054173159eafeb92922e9
     spec:
       automountServiceAccountToken: false
       containers:
         - name: app
-          image: ghcr.io/poc-myci/sample-app@sha256:5b16adc7414272612ab300f1202e89fcca9b3e5846ffed2596fae7e1750bb026
+          image: ghcr.io/poc-myci/sample-app@sha256:8206ffc4d856a082d8047970ce3d34f4211ebd740d311c6b0dad138bb99fb0bc
           securityContext:
             runAsNonRoot: true
             allowPrivilegeEscalation: false
@@ -90,39 +90,4 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "2"
 data:
-  commit: 8e969b5d66a7da615b0bd38eff6bae6de841ea6e
----
-apiVersion: batch/v1
-kind: Job
-metadata:
-  name: sample-app-post-deploy
-  namespace: sample-app-prod
-  annotations:
-    argocd.argoproj.io/hook: PostSync
-    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
-spec:
-  backoffLimit: 0
-  template:
-    metadata:
-      labels:
-        delivery/post-deploy: sample-app
-    spec:
-      automountServiceAccountToken: false
-      restartPolicy: Never
-      activeDeadlineSeconds: 120
-      containers:
-        - name: app
-          image: ghcr.io/poc-myci/sample-app@sha256:5b16adc7414272612ab300f1202e89fcca9b3e5846ffed2596fae7e1750bb026
-          securityContext:
-            runAsNonRoot: true
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-          command:
-            - sh
-            - -c
-            - wget -qO- "$APP_URL/?name=Test" | grep "Hello, Test"
-          env:
-            - name: APP_URL
-              value: http://sample-app:8080
+  commit: a5b995ffe9382f6d9a4054173159eafeb92922e9
