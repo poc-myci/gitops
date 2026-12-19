@@ -33,8 +33,8 @@ metadata:
   labels:
     app: sample-app
   annotations:
-    delivery/commit: a5b995ffe9382f6d9a4054173159eafeb92922e9
-    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50552262064
+    delivery/commit: a866e4d0b138a427842829da23a35013bfba65b6
+    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50555413344
     argocd.argoproj.io/sync-wave: "1"
 spec:
   progressDeadlineSeconds: 300
@@ -51,7 +51,7 @@ spec:
             clusterScope: true
         args:
           - name: image
-            value: ghcr.io/poc-myci/sample-app@sha256:8206ffc4d856a082d8047970ce3d34f4211ebd740d311c6b0dad138bb99fb0bc
+            value: ghcr.io/poc-myci/sample-app@sha256:723897bcc56b0ff56179810615f73aa16ec6537d38ec5181e490488144629cf2
           - name: script
             value: wget -qO- "$APP_URL/?name=Test" | grep "Hello, Test"
           - name: url
@@ -63,12 +63,12 @@ spec:
       labels:
         app: sample-app
       annotations:
-        delivery/commit: a5b995ffe9382f6d9a4054173159eafeb92922e9
+        delivery/commit: a866e4d0b138a427842829da23a35013bfba65b6
     spec:
       automountServiceAccountToken: false
       containers:
         - name: app
-          image: ghcr.io/poc-myci/sample-app@sha256:8206ffc4d856a082d8047970ce3d34f4211ebd740d311c6b0dad138bb99fb0bc
+          image: ghcr.io/poc-myci/sample-app@sha256:723897bcc56b0ff56179810615f73aa16ec6537d38ec5181e490488144629cf2
           securityContext:
             runAsNonRoot: true
             allowPrivilegeEscalation: false
@@ -90,4 +90,4 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "2"
 data:
-  commit: a5b995ffe9382f6d9a4054173159eafeb92922e9
+  commit: a866e4d0b138a427842829da23a35013bfba65b6
