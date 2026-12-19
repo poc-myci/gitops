@@ -1,27 +1,80 @@
 # Written by the delivery platform. To roll back, revert a commit.
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: v1
+kind: Service
 metadata:
   name: hostile-app
   namespace: hostile-app-dev
-  labels: &a1
+  labels:
     app: hostile-app
-  annotations:
-    delivery/commit: c6724e4640a18125e48fc0b16d7f8f653fce6ea5
-    delivery/run: https://github.com/poc-myci/hostile-app/actions/runs/50487079430
 spec:
   selector:
-    matchLabels: *a1
+    app: hostile-app
+  ports:
+    - port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hostile-app-preview
+  namespace: hostile-app-dev
+  labels:
+    app: hostile-app
+spec:
+  selector:
+    app: hostile-app
+  ports:
+    - port: 8080
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: hostile-app
+  namespace: hostile-app-dev
+  labels:
+    app: hostile-app
+  annotations:
+    delivery/commit: ebfba2fabc56f014f58912227fb538b8f6a7a65f
+    delivery/run: https://github.com/poc-myci/hostile-app/actions/runs/50555413520
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  progressDeadlineSeconds: 300
+  selector:
+    matchLabels:
+      app: hostile-app
+  strategy:
+    blueGreen:
+      activeService: hostile-app
+      previewService: hostile-app-preview
   template:
     metadata:
-      labels: *a1
+      labels:
+        app: hostile-app
+      annotations:
+        delivery/commit: ebfba2fabc56f014f58912227fb538b8f6a7a65f
     spec:
       automountServiceAccountToken: false
       containers:
         - name: app
-          image: ghcr.io/poc-myci/hostile-app@sha256:b747e22e8ed6b4eb5f1f5b06d32c00b51b957a23306c1b7c97e39866f0613706
+          image: ghcr.io/poc-myci/hostile-app@sha256:d0e4656e12a94cde7b71b9921728b1e15c3d3be75dc47a59a3c1f11a71a43cc4
           securityContext:
+            runAsNonRoot: true
             allowPrivilegeEscalation: false
             capabilities:
               drop:
                 - ALL
+          readinessProbe:
+            httpGet:
+              port: 8080
+              path: /health
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hostile-app-released
+  namespace: hostile-app-dev
+  labels:
+    app: hostile-app
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+data:
+  commit: ebfba2fabc56f014f58912227fb538b8f6a7a65f
