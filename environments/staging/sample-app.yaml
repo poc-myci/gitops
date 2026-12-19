@@ -1,0 +1,27 @@
+# Written by the delivery platform. To roll back, revert a commit.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample-app
+  namespace: sample-app-staging
+  labels: &a1
+    app: sample-app
+  annotations:
+    delivery/commit: cb9a6959cac39da5c394c6da328e28f8fcc57a1e
+    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50488663835
+spec:
+  selector:
+    matchLabels: *a1
+  template:
+    metadata:
+      labels: *a1
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: app
+          image: ghcr.io/poc-myci/sample-app@sha256:e343ebb96758e7b6179a6bbea4c4e82a245806d3a1c92888b911bc73e0d0565a
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
