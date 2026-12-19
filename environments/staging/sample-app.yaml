@@ -4,24 +4,80 @@ kind: Deployment
 metadata:
   name: sample-app
   namespace: sample-app-staging
-  labels: &a1
+  labels:
     app: sample-app
   annotations:
-    delivery/commit: cb9a6959cac39da5c394c6da328e28f8fcc57a1e
-    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50488663835
+    delivery/commit: dd06ecfc041ccc12381fbbe6b8c294b64c325e5f
+    delivery/run: https://github.com/poc-myci/sample-app/actions/runs/50511723973
 spec:
+  progressDeadlineSeconds: 300
   selector:
-    matchLabels: *a1
+    matchLabels:
+      app: sample-app
   template:
     metadata:
-      labels: *a1
+      labels:
+        app: sample-app
     spec:
       automountServiceAccountToken: false
       containers:
         - name: app
-          image: ghcr.io/poc-myci/sample-app@sha256:e343ebb96758e7b6179a6bbea4c4e82a245806d3a1c92888b911bc73e0d0565a
+          image: ghcr.io/poc-myci/sample-app@sha256:a2e44cc0e447dee67f99c86d843af1000ad6e4975712dc5d6ca35886f19bedb8
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
                 - ALL
+          readinessProbe:
+            httpGet:
+              port: 8080
+              path: /health
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sample-app
+  namespace: sample-app-staging
+  labels:
+    app: sample-app
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  selector:
+    app: sample-app
+  ports:
+    - port: 8080
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sample-app-post-deploy
+  namespace: sample-app-staging
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        delivery/post-deploy: sample-app
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      activeDeadlineSeconds: 120
+      containers:
+        - name: app
+          image: ghcr.io/poc-myci/sample-app@sha256:a2e44cc0e447dee67f99c86d843af1000ad6e4975712dc5d6ca35886f19bedb8
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          command:
+            - sh
+            - -c
+            - wget -qO- "$APP_URL/?name=Test" | grep "Hello, Test"
+          env:
+            - name: APP_URL
+              value: http://sample-app:8080
