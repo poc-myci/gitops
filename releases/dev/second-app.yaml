@@ -2,7 +2,7 @@
 version: 1
 app: second-app
 environment: dev
-image: ghcr.io/poc-myci/second-app@sha256:acfbc0411e4bcb1fb9ab62d0f945c07283bbfb2459562ca8075a3c4a3dcc4e0d
+image: ghcr.io/poc-myci/second-app@sha256:666bc2e97cabe9aa86cac4dafefec3fc46b2e9c54607881d4924a9cdf1b5d03f
 commit: 8ef326b84dea809d89f982d2036c54b21362007e
 run: https://github.com/poc-myci/second-app/actions/runs/50612207212
 port: 8080
