@@ -2,7 +2,7 @@
 version: 1
 app: sample-app
 environment: staging
-image: ghcr.io/poc-myci/sample-app@sha256:d9aa918c3d1ad27f536f7f6d251de1cbc8b96624abf00086eb5f198660d20713
+image: ghcr.io/poc-myci/sample-app@sha256:59b612d277ccfecfe6c5687f9bcd7fc3536a21cf9c78d94b8bd80fc6dacae022
 commit: e1bf6146be950f0294737cab69b0df29de54da5b
 run: https://github.com/poc-myci/sample-app/actions/runs/50614704368
 port: 8080
