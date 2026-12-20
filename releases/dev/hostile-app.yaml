@@ -1,0 +1,10 @@
+# Written by the delivery platform. To roll back, revert a commit.
+version: 1
+app: hostile-app
+environment: dev
+image: ghcr.io/poc-myci/hostile-app@sha256:d0e4656e12a94cde7b71b9921728b1e15c3d3be75dc47a59a3c1f11a71a43cc4
+commit: ebfba2fabc56f014f58912227fb538b8f6a7a65f
+run: https://github.com/poc-myci/hostile-app/actions/runs/50555413520
+port: 8080
+path: /health
+first: false
