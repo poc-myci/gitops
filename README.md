@@ -1,5 +1,7 @@
 # gitops
 
-What should run in each environment, as image digests. Part of a proof of concept: see [`delivery`](https://github.com/poc-myci/delivery).
+Which release runs in each environment. Part of a proof of concept: see [`delivery`](https://github.com/poc-myci/delivery).
 
-The delivery platform commits here after a promotion has been approved. The cluster checks the signatures itself, so a manual edit here cannot start an unapproved image. To roll back, revert a commit.
+`releases/<environment>/<app>.yaml` is a small record: the image as a digest, the commit it was built from, and how to reach and test the app. [`clusters`](https://github.com/poc-myci/clusters) has the format of the record, and the chart that turns it into what the cluster runs.
+
+The delivery platform commits here after a promotion has been approved. The cluster checks the signatures itself, so a manual edit here cannot start an unapproved image. To roll back, revert a commit. Releases from before 20 December 2026 are Kubernetes files in `environments/`, which only the history still has.
