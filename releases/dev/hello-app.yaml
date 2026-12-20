@@ -1,0 +1,19 @@
+# Written by the delivery platform. To roll back, run the workflow "delivery" of the app by hand.
+version: 2
+app: hello-app
+environment: dev
+image: ghcr.io/poc-myci/hello-app@sha256:3c76cf0c1a4090aa8f1a4f7f755d789a8642c8b5083cdf9963a58d15dd71fb69
+commit: 5f2622b978278afecb25c633b4bf04d93bf3572f
+branch: main
+startedBy: lukewpc
+run: https://github.com/poc-myci/hello-app/actions/runs/50659641732
+first: true
+port: 8080
+path: /health
+postDeploy:
+  timeoutMinutes: 2
+  run: wget -qO- "$APP_URL/" | grep Hello
+replicas: 1
+env:
+  GREETING: Hello
+promotion: '{"payload":"eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiZ2hjci5pby9wb2MtbXljaS9oZWxsby1hcHAiLCJkaWdlc3QiOnsic2hhMjU2IjoiM2M3NmNmMGMxYTQwOTBhYThmMWE0ZjdmNzU1ZDc4OWE4NjQyYzhiNTA4M2NkZjk5NjNhNThkMTVkZDcxZmI2OSJ9fV0sInByZWRpY2F0ZVR5cGUiOiJodHRwczovL2dpdGh1Yi5jb20vcG9jLW15Y2kvZGVsaXZlcnkvcHJvbW90aW9uL3YxIiwicHJlZGljYXRlIjp7ImFwcCI6ImhlbGxvLWFwcCIsImVudmlyb25tZW50IjoiZGV2IiwiaW1hZ2UiOiJnaGNyLmlvL3BvYy1teWNpL2hlbGxvLWFwcCIsImRpZ2VzdCI6InNoYTI1NjozYzc2Y2YwYzFhNDA5MGFhOGYxYTRmN2Y3NTVkNzg5YTg2NDJjOGI1MDgzY2RmOTk2M2E1OGQxNWRkNzFmYjY5IiwiZGVwbG95Ijp7InBvcnQiOjgwODAsInBhdGgiOiIvaGVhbHRoIiwicG9zdERlcGxveSI6eyJ0aW1lb3V0TWludXRlcyI6MiwicnVuIjoid2dldCAtcU8tIFwiJEFQUF9VUkwvXCIgfCBncmVwIEhlbGxvIn0sInJlcGxpY2FzIjoxLCJlbnYiOnsiR1JFRVRJTkciOiJIZWxsbyJ9fSwiY29tbWl0IjoiNWYyNjIyYjk3ODI3OGFmZWNiMjVjNjMzYjRiZjA0ZDkzYmYzNTcyZiIsImJyYW5jaCI6Im1haW4iLCJzdGFydGVkQnkiOiJsdWtld3BjIiwicnVuIjoiaHR0cHM6Ly9naXRodWIuY29tL3BvYy1teWNpL2hlbGxvLWFwcC9hY3Rpb25zL3J1bnMvNTA2NTk2NDE3MzIiLCJhdXRob3JzIjpbXSwiYXBwcm92ZXJzIjpbXX19","payloadType":"application/vnd.in-toto+json","signatures":[{"sig":"MEUCIF0/3/DenIBdvzgvrpsDUj0qnYIOXvOo989KO6g3qSAxAiEAshvwm6Vc0h2LZpeSdkmbUU64oHotrMGmzr2cSu6EVfo="}]}'
