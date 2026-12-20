@@ -1,10 +1,15 @@
 # Written by the delivery platform. To roll back, run the workflow "delivery" of the app by hand.
-version: 1
+version: 2
 app: hostile-app
 environment: staging
-image: ghcr.io/poc-myci/hostile-app@sha256:b85c456389f1f644a7c6efd197665ad917f510cb945126ed1609a5e7bd6f9794
-commit: 1751d3aad607f7f1bcfdff6fe2b2278d1d5b3cc4
-run: https://github.com/poc-myci/hostile-app/actions/runs/50626054285
+image: ghcr.io/poc-myci/hostile-app@sha256:b0f6a59ba7f206f00875e8fc8429992693b1e7b74e7c32b03511257b065c7f9e
+commit: 336a7362275f64fe6ce10e5110aacc669c114b77
+branch: main
+startedBy: lukewpc
+run: https://github.com/poc-myci/hostile-app/actions/runs/50629948846
+first: false
 port: 8080
 path: /health
-first: false
+replicas: 1
+env: {}
+promotion: '{"payload":"eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiZ2hjci5pby9wb2MtbXljaS9ob3N0aWxlLWFwcCIsImRpZ2VzdCI6eyJzaGEyNTYiOiJiMGY2YTU5YmE3ZjIwNmYwMDg3NWU4ZmM4NDI5OTkyNjkzYjFlN2I3NGU3YzMyYjAzNTExMjU3YjA2NWM3ZjllIn19XSwicHJlZGljYXRlVHlwZSI6Imh0dHBzOi8vZ2l0aHViLmNvbS9wb2MtbXljaS9kZWxpdmVyeS9wcm9tb3Rpb24vdjEiLCJwcmVkaWNhdGUiOnsiYXBwIjoiaG9zdGlsZS1hcHAiLCJlbnZpcm9ubWVudCI6InN0YWdpbmciLCJpbWFnZSI6ImdoY3IuaW8vcG9jLW15Y2kvaG9zdGlsZS1hcHAiLCJkaWdlc3QiOiJzaGEyNTY6YjBmNmE1OWJhN2YyMDZmMDA4NzVlOGZjODQyOTk5MjY5M2IxZTdiNzRlN2MzMmIwMzUxMTI1N2IwNjVjN2Y5ZSIsImRlcGxveSI6eyJwb3J0Ijo4MDgwLCJwYXRoIjoiL2hlYWx0aCIsInJlcGxpY2FzIjoxLCJlbnYiOnt9fSwiY29tbWl0IjoiMzM2YTczNjIyNzVmNjRmZTZjZTEwZTUxMTBhYWNjNjY5YzExNGI3NyIsImJyYW5jaCI6Im1haW4iLCJzdGFydGVkQnkiOiJsdWtld3BjIiwicnVuIjoiaHR0cHM6Ly9naXRodWIuY29tL3BvYy1teWNpL2hvc3RpbGUtYXBwL2FjdGlvbnMvcnVucy81MDYyOTk0ODg0NiIsImF1dGhvcnMiOltdLCJhcHByb3ZlcnMiOltdfX0=","payloadType":"application/vnd.in-toto+json","signatures":[{"sig":"MEUCIHHHZ8LamSskuxWmFk1qMsSHwlNHJGKsjvcTQ63eynr5AiEAiR+Z9AwHmgILBZukqdnFoqqHdhIkstwc55LAGkyBrLM="}]}'
