@@ -2,9 +2,9 @@
 version: 1
 app: sample-app
 environment: prod
-image: ghcr.io/poc-myci/sample-app@sha256:e0ca040be902b0f777d097fa7a2e801885d7f3ca31331887a2d1018ceb41403a
-commit: 160078c3fbf9da7f53e9a022de5e0c83d77a4269
-run: https://github.com/poc-myci/sample-app/actions/runs/50624234977
+image: ghcr.io/poc-myci/sample-app@sha256:7aa7d4cf554225610b5ed054e3ba13a72dc62ac67b36445a6a67cc54eb68f033
+commit: fe4a7421aab7850115e652ceb49b5fa2d2910877
+run: https://github.com/poc-myci/sample-app/actions/runs/50623293465
 port: 8080
 path: /health
 first: false
