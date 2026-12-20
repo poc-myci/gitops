@@ -1,6 +1,5 @@
-# Only a release of this app with the fix reaches prod.
-bad: 160078c3fbf9da7f53e9a022de5e0c83d77a4269
-good: fe4a7421aab7850115e652ceb49b5fa2d2910877
+# No release of this app reaches prod until an approver allows it again.
+bad: 454c5994814234caae9b6d640de165f5c1792479
+good: 61d94b9614244c4079c723b8f7b2097dc0087f3c
 by: lukewpc
-run: https://github.com/poc-myci/sample-app/actions/runs/50625666280
-fix: 2cf3a7cd951db225951e603e8ecc14320663d535
+run: https://github.com/poc-myci/sample-app/actions/runs/50634745604
