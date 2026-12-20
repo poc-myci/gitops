@@ -1,10 +1,10 @@
-# Written by the delivery platform. To roll back, revert a commit.
+# Written by the delivery platform. To roll back, run the workflow "delivery" of the app by hand.
 version: 1
 app: second-app
 environment: dev
-image: ghcr.io/poc-myci/second-app@sha256:e3f673564e28ca5d0794d4073bbba11fec4e67eae5a5bcc400b0a49df1210f7e
-commit: e6e5ae0ce74c83c030a323168bf0cdecbf74d6a2
-run: https://github.com/poc-myci/second-app/actions/runs/50555406695
+image: ghcr.io/poc-myci/second-app@sha256:acfbc0411e4bcb1fb9ab62d0f945c07283bbfb2459562ca8075a3c4a3dcc4e0d
+commit: 8ef326b84dea809d89f982d2036c54b21362007e
+run: https://github.com/poc-myci/second-app/actions/runs/50612207212
 port: 8080
 path: /health
 first: false
