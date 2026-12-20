@@ -2,9 +2,9 @@
 version: 1
 app: hostile-app
 environment: staging
-image: ghcr.io/poc-myci/hostile-app@sha256:f767a42b389058d3e9b55ce9020505d6850216bf8ef3e66d6595100278c18397
-commit: c62ba01a3947ec0842eeea5e78fef53aec49046c
-run: https://github.com/poc-myci/hostile-app/actions/runs/50620187093
+image: ghcr.io/poc-myci/hostile-app@sha256:89a61762f6a359601e7d1ea139bf7df83070669822ce8d144b4152038527944b
+commit: 2b83a60a864f80cc62ef90686c9af15d93a06ce7
+run: https://github.com/poc-myci/hostile-app/actions/runs/50623312165
 port: 8080
 path: /health
 first: false
