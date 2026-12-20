@@ -1,0 +1,10 @@
+# Written by the delivery platform. To roll back, revert a commit.
+version: 1
+app: second-app
+environment: staging
+image: ghcr.io/poc-myci/second-app@sha256:e3f673564e28ca5d0794d4073bbba11fec4e67eae5a5bcc400b0a49df1210f7e
+commit: e6e5ae0ce74c83c030a323168bf0cdecbf74d6a2
+run: https://github.com/poc-myci/second-app/actions/runs/50555406695
+port: 8080
+path: /health
+first: false
