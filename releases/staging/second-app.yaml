@@ -2,9 +2,9 @@
 version: 1
 app: second-app
 environment: staging
-image: ghcr.io/poc-myci/second-app@sha256:666bc2e97cabe9aa86cac4dafefec3fc46b2e9c54607881d4924a9cdf1b5d03f
-commit: 8ef326b84dea809d89f982d2036c54b21362007e
-run: https://github.com/poc-myci/second-app/actions/runs/50612207212
+image: ghcr.io/poc-myci/second-app@sha256:0713cc532a062964c47b7164a49aef084abbfd405231d0469f127290d6f13826
+commit: f279a75b0f59c25397fd8a107f5246227ff14d47
+run: https://github.com/poc-myci/second-app/actions/runs/50623301900
 port: 8080
 path: /health
 first: false
