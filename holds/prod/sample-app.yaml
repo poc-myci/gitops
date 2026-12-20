@@ -1,5 +1,6 @@
-# No release of this app reaches prod until an approver allows it again.
+# Only a release of this app with the fix reaches prod.
 bad: 1fa45d1e0f48996813bc2948a94bfc13b28134e1
 good: 8e408eeb4f9101e846259327367487af2f2deb69
 by: lukewpc
 run: https://github.com/poc-myci/sample-app/actions/runs/50689527239
+fix: 7f91261cb43c0e258c172ba84e76a1fcd4bcbcb9
