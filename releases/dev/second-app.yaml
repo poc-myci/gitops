@@ -1,10 +1,15 @@
 # Written by the delivery platform. To roll back, run the workflow "delivery" of the app by hand.
-version: 1
+version: 2
 app: second-app
 environment: dev
-image: ghcr.io/poc-myci/second-app@sha256:0713cc532a062964c47b7164a49aef084abbfd405231d0469f127290d6f13826
-commit: f279a75b0f59c25397fd8a107f5246227ff14d47
-run: https://github.com/poc-myci/second-app/actions/runs/50623301900
+image: ghcr.io/poc-myci/second-app@sha256:0093c9ef042473f8c13fbeef6823066cb52efbdb5a5e96898f6d41a347ad5ae9
+commit: f4cd486a8cad0040f2ed9fd37219b7c899fe3b30
+branch: main
+startedBy: lukewpc
+run: https://github.com/poc-myci/second-app/actions/runs/50629941858
+first: false
 port: 8080
 path: /health
-first: false
+replicas: 1
+env: {}
+promotion: '{"payload":"eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiZ2hjci5pby9wb2MtbXljaS9zZWNvbmQtYXBwIiwiZGlnZXN0Ijp7InNoYTI1NiI6IjAwOTNjOWVmMDQyNDczZjhjMTNmYmVlZjY4MjMwNjZjYjUyZWZiZGI1YTVlOTY4OThmNmQ0MWEzNDdhZDVhZTkifX1dLCJwcmVkaWNhdGVUeXBlIjoiaHR0cHM6Ly9naXRodWIuY29tL3BvYy1teWNpL2RlbGl2ZXJ5L3Byb21vdGlvbi92MSIsInByZWRpY2F0ZSI6eyJhcHAiOiJzZWNvbmQtYXBwIiwiZW52aXJvbm1lbnQiOiJkZXYiLCJpbWFnZSI6ImdoY3IuaW8vcG9jLW15Y2kvc2Vjb25kLWFwcCIsImRpZ2VzdCI6InNoYTI1NjowMDkzYzllZjA0MjQ3M2Y4YzEzZmJlZWY2ODIzMDY2Y2I1MmVmYmRiNWE1ZTk2ODk4ZjZkNDFhMzQ3YWQ1YWU5IiwiZGVwbG95Ijp7InBvcnQiOjgwODAsInBhdGgiOiIvaGVhbHRoIiwicmVwbGljYXMiOjEsImVudiI6e319LCJjb21taXQiOiJmNGNkNDg2YThjYWQwMDQwZjJlZDlmZDM3MjE5YjdjODk5ZmUzYjMwIiwiYnJhbmNoIjoibWFpbiIsInN0YXJ0ZWRCeSI6Imx1a2V3cGMiLCJydW4iOiJodHRwczovL2dpdGh1Yi5jb20vcG9jLW15Y2kvc2Vjb25kLWFwcC9hY3Rpb25zL3J1bnMvNTA2Mjk5NDE4NTgiLCJhdXRob3JzIjpbXSwiYXBwcm92ZXJzIjpbXX19","payloadType":"application/vnd.in-toto+json","signatures":[{"sig":"MEUCIQCqgKlRVxg/kWdR8KvGpsPX+MVM+3pOdHh+gmSPy4ditAIgOV0AS82qfUHN1frKdHQ0V9tuzCSAxTKSnQ9fKLC4auo="}]}'
