@@ -1,13 +1,23 @@
 # Written by the delivery platform. To roll back, run the workflow "delivery" of the app by hand.
-version: 1
+version: 2
 app: sample-app
 environment: dev
-image: ghcr.io/poc-myci/sample-app@sha256:a40d1f49f3dba748fbafa554e1f800b4caf348572d08faaff06842d724a6ff39
-commit: 79b954b17e7139187cae3708f2a0086f5d178b0b
-run: https://github.com/poc-myci/sample-app/actions/runs/50628646081
+image: ghcr.io/poc-myci/sample-app@sha256:88e3c20995a1f97748eecfb8febf43b1b649f1d78640c0e210e92b26b5f04167
+commit: 61d94b9614244c4079c723b8f7b2097dc0087f3c
+branch: main
+startedBy: lukewpc
+run: https://github.com/poc-myci/sample-app/actions/runs/50630131235
+first: false
 port: 8080
 path: /health
-first: false
 postDeploy:
   timeoutMinutes: 2
   run: wget -qO- "$APP_URL/?name=Test" | grep "Hello, Test"
+replicas: 1
+resources:
+  cpu: 50m
+  memory: 128Mi
+env:
+  UPLOADS_BUCKET_ARN: arn:aws:s3:::myci-dev-1503183205-uploads
+  PLACE: dev
+promotion: '{"payload":"eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiZ2hjci5pby9wb2MtbXljaS9zYW1wbGUtYXBwIiwiZGlnZXN0Ijp7InNoYTI1NiI6Ijg4ZTNjMjA5OTVhMWY5Nzc0OGVlY2ZiOGZlYmY0M2IxYjY0OWYxZDc4NjQwYzBlMjEwZTkyYjI2YjVmMDQxNjcifX1dLCJwcmVkaWNhdGVUeXBlIjoiaHR0cHM6Ly9naXRodWIuY29tL3BvYy1teWNpL2RlbGl2ZXJ5L3Byb21vdGlvbi92MSIsInByZWRpY2F0ZSI6eyJhcHAiOiJzYW1wbGUtYXBwIiwiZW52aXJvbm1lbnQiOiJkZXYiLCJpbWFnZSI6ImdoY3IuaW8vcG9jLW15Y2kvc2FtcGxlLWFwcCIsImRpZ2VzdCI6InNoYTI1Njo4OGUzYzIwOTk1YTFmOTc3NDhlZWNmYjhmZWJmNDNiMWI2NDlmMWQ3ODY0MGMwZTIxMGU5MmIyNmI1ZjA0MTY3IiwiZGVwbG95Ijp7InBvcnQiOjgwODAsInBhdGgiOiIvaGVhbHRoIiwicG9zdERlcGxveSI6eyJ0aW1lb3V0TWludXRlcyI6MiwicnVuIjoid2dldCAtcU8tIFwiJEFQUF9VUkwvP25hbWU9VGVzdFwiIHwgZ3JlcCBcIkhlbGxvLCBUZXN0XCIifSwicmVwbGljYXMiOjEsInJlc291cmNlcyI6eyJjcHUiOiI1MG0iLCJtZW1vcnkiOiIxMjhNaSJ9LCJlbnYiOnsiVVBMT0FEU19CVUNLRVRfQVJOIjoiYXJuOmF3czpzMzo6Om15Y2ktZGV2LTE1MDMxODMyMDUtdXBsb2FkcyIsIlBMQUNFIjoiZGV2In19LCJjb21taXQiOiI2MWQ5NGI5NjE0MjQ0YzQwNzljNzIzYjhmN2IyMDk3ZGMwMDg3ZjNjIiwiYnJhbmNoIjoibWFpbiIsInN0YXJ0ZWRCeSI6Imx1a2V3cGMiLCJydW4iOiJodHRwczovL2dpdGh1Yi5jb20vcG9jLW15Y2kvc2FtcGxlLWFwcC9hY3Rpb25zL3J1bnMvNTA2MzAxMzEyMzUiLCJhdXRob3JzIjpbXSwiYXBwcm92ZXJzIjpbXX19","payloadType":"application/vnd.in-toto+json","signatures":[{"sig":"MEYCIQCzy0oyHUjAi0z7PmELL8gwTie18nia6Uh/yU47BsAk4wIhALzPHDGUfTEd5SQ7y1e6VSN1UqYvZQ8HpL7fz7ZyTLCT"}]}'
