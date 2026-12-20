@@ -2,7 +2,7 @@
 version: 1
 app: hostile-app
 environment: dev
-image: ghcr.io/poc-myci/hostile-app@sha256:376fe85c325667a5967e49ca81f2408f2633ece27efa6c84f5b0ebe002a170a0
+image: ghcr.io/poc-myci/hostile-app@sha256:90cbe7a80fd41d8d4e2ef3cc6b81dcd5244a387cb905fbafc25d6a37fe786319
 commit: 4383b5f8c19e7a2b8a47b59f06ca7e3393209077
 run: https://github.com/poc-myci/hostile-app/actions/runs/50614094345
 port: 8080
